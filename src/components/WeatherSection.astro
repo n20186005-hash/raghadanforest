@@ -1,19 +1,17 @@
 ---
 interface Props {
-  lat: string;
-  lon: string;
   lang?: 'ar' | 'en';
 }
-const { lat, lon, lang = 'ar' } = Astro.props;
+const { lang = 'ar' } = Astro.props;
 const isEn = lang === 'en';
 const H = isEn
   ? {
-      eyebrow: 'Weather model',
+      eyebrow: 'Official weather forecast',
       title: 'Conditions and the coming days',
       lead: 'An updated weather glance to help you choose clothes and the right time to visit. The mountain setting can change visibility and the view within a few hours, so treat the forecast as a planning tool, not a guarantee.'
     }
   : {
-      eyebrow: 'نموذج الطقس',
+      eyebrow: 'توقعات الطقس الرسمية',
       title: 'الحالة الجوية وتوقعات الأيام القادمة',
       lead: 'لمحة جوية محدّثة تساعدك على اختيار الملابس والوقت المناسب للزيارة. الطابع الجبلي للموقع قد يغيّر الرؤية والإطلالة خلال ساعات قليلة، لذلك تعامل مع التوقعات كأداة تخطيط لا كضمان.'
     };
@@ -27,13 +25,10 @@ const H = isEn
       <p class="section-lead">{H.lead}</p>
     </div>
 
-    <div id="weather-widget" class="mt-10" data-lat={lat} data-lon={lon} data-lang={lang}>
-      <div class="rounded-[2rem] border border-[var(--line)] bg-white/70 p-8 text-center text-[var(--muted)]" id="weather-loading">
-        {isEn ? 'Loading current weather…' : 'جارٍ تحميل الحالة الجوية…'}
-      </div>
+    <div class="mt-10 rounded-[2rem] border border-[var(--line)] bg-white/70 p-8">
+      <a class="underline" href={isEn ? 'https://www.ncm.gov.sa/en/region/bahah' : 'https://www.ncm.gov.sa/ar/region/bahah/governorates/Al-Bahah'}>
+        {isEn ? 'Al Bahah forecast from the National Center for Meteorology' : 'توقعات الباحة من المركز الوطني للأرصاد'}
+      </a>
     </div>
   </div>
-  <p class="container-site pb-8 text-sm"><a class="underline" href="https://open-meteo.com/">Open-Meteo</a> · <a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="underline" href="https://ncm.gov.sa/">{isEn ? 'Official warnings: NCM' : 'التنبيهات الرسمية: المركز الوطني للأرصاد'}</a></p>
 </section>
-
-<script is:inline type="module" src="/weather.js"></script>

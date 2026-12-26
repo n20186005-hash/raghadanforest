@@ -16,7 +16,7 @@ const attractionLdAr = attractionLd('ar', siteUrl);
 const faqLdAr = faqLd(faqItems);
 
 const title = `${SITE_NAME} — الدخول، أوقات الزيارة، الموقع والخريطة`;
-const description = 'دليل عربي مستقل إلى غابة رغدان في الباحة: الدخول العام بلا تذكرة، اختلاف ساعات المصادر وكيفية تأكيدها، العنوان والخريطة، المواقف ودورات المياه، الطقس المباشر، الوصول من المطار، والأسئلة الشائعة قبل الزيارة.';
+const description = 'دليل عربي مستقل إلى غابة رغدان في الباحة: الدخول العام بلا تذكرة، اختلاف ساعات المصادر وكيفية تأكيدها، العنوان والخريطة، المواقف ودورات المياه، رابط توقعات الطقس، الوصول من المطار، والأسئلة الشائعة قبل الزيارة.';
 ---
 <BaseLayout title={title} description={description} structuredData={[attractionLdAr, faqLdAr]}>
   <Header />
@@ -30,7 +30,7 @@ const description = 'دليل عربي مستقل إلى غابة رغدان ف�
           <div>
             <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white/92 backdrop-blur">
               <span class="h-2 w-2 rounded-full bg-[var(--sand)]"></span>
-              دليل مستقل غير ربحي · منطقة الباحة
+              دليل مستقل · منطقة الباحة
             </div>
             <h1 class="max-w-4xl text-[clamp(3.4rem,10vw,8rem)] font-black leading-[.92] tracking-[-.065em]">غابة رغدان</h1>
             <p class="mt-7 max-w-2xl text-lg leading-9 text-white/95 lg:text-xl">
@@ -204,7 +204,7 @@ const description = 'دليل عربي مستقل إلى غابة رغدان ف�
       </div>
     </section>
 
-    <WeatherSection lat="20.0221476" lon="41.4332427" />
+    <WeatherSection />
 
     <section id="facilities" class="section-space border-y border-[var(--line)] bg-white/45">
       <div class="container-site">

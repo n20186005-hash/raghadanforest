@@ -6,7 +6,7 @@ interface Props {
 const { inverse = false, compact = false } = Astro.props;
 const isEn = Astro.url.pathname.startsWith('/en');
 const brand = isEn ? 'Raghadan Forest Guide' : 'دليل غابة رغدان';
-const tagline = isEn ? 'Independent non-profit knowledge project' : 'مشروع معرفي مستقل غير ربحي';
+const tagline = isEn ? 'Independent knowledge project' : 'مشروع معرفي مستقل';
 const ariaLabel = isEn ? 'Raghadan Forest Guide — home' : 'دليل غابة رغدان - الصفحة الرئيسية';
 ---
 <a href={isEn ? '/en/' : '/'} class="inline-flex items-center gap-3 no-underline" aria-label={ariaLabel}>

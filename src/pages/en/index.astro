@@ -19,7 +19,7 @@ const attractionLdEn = attractionLd('en', siteUrl);
 const faqLdEn = faqLd(faqItems);
 
 const title = 'Raghadan Forest Park Al Bahah — Tickets, Hours, Location & Visitor Guide';
-const description = 'An independent, non-profit English guide to Raghadan Forest in Al Bahah: free general entry, conflicting opening-hour listings and how to confirm them, address and map, parking and restrooms, live weather, how to get there from the airport, and practical FAQs.';
+const description = 'An independent English guide to Raghadan Forest in Al Bahah: free general entry, conflicting opening-hour listings and how to confirm them, address and map, parking and restrooms, official weather forecasts, how to get there from the airport, and practical FAQs.';
 ---
 <BaseLayout title={title} description={description} lang="en" structuredData={[attractionLdEn, faqLdEn]}>
   <Header />
@@ -209,7 +209,7 @@ const description = 'An independent, non-profit English guide to Raghadan Forest
       </div>
     </section>
 
-    <WeatherSection lat="20.0221476" lon="41.4332427" lang="en" />
+    <WeatherSection lang="en" />
 
     <section id="facilities" class="section-space border-y border-[var(--line)] bg-white/45">
       <div class="container-site">
