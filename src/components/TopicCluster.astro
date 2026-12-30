@@ -35,6 +35,9 @@ const isEn = lang === 'en';
           <div class="cluster-group">
             <h3 class="cluster-group-title">{groupLabel(group, lang)}</h3>
             <ul class="cluster-list">
+              {group === 'itineraries' && (
+                <li><a href={topicPath('al-bahah-travel-map', lang)}>{isEn ? 'Al Bahah travel map · five walks' : 'خريطة الباحة · خمس جولات'}</a></li>
+              )}
               {GROUP_SLUGS[group].map((slug) => {
                 const t = findTopic(slug);
                 if (!t) return null;

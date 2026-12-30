@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalHeader from './LegalHeader.astro';
+import Footer from './Footer.astro';
+import { faqLd, webPageLd } from '../data/guide';
+import { topicPath, type Lang } from '../data/topics';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const t = (en: string, ar: string) => isEn ? en : ar;
+const title = t('Al Bahah travel map | Five walks in Raghadan and Dhee Ain','خريطة الباحة السياحية | خمس جولات في رغدان وذي عين');
+const description = t('Choose a walk in Raghadan Forest or Dhee Ain. Compare five routes, 15 stops, time budgets and what to do if the mountain road closes.','اختر جولتك في غابة رغدان أو ذي عين. قارن بين خمسة مسارات و١٥ محطة واعرف الوقت المقترح والبديل عند إغلاق العقبة.');
+const faqs = [
+  { q: t('Which route fits an hour?','أي جولة تناسب ساعة واحدة؟'), a: t('Start at the Lavender Garden on route 3. Turn back at the plaza if you have less than half an hour left.','ابدأ بحديقة اللافندر في الجولة ٣ وارجع من الساحة إذا بقي أقل من نصف ساعة.') },
+  { q: t('Can I visit without a car?','هل أستطيع الزيارة دون سيارة؟'), a: t('The walks start on site. Agree a return taxi pickup before leaving town. For Dhee Ain confirm waiting time and the fare both ways.','تبدأ الجولات في الموقع. اتفق على سيارة العودة قبل مغادرة المدينة وثبّت مدة الانتظار وأجرة الاتجاهين لذي عين.') },
+  { q: t('Can a stroller reach the houses?','هل تصل عربة الطفل إلى البيوت؟'), a: t('Expect steps in the village. Try route 4 instead and ask at the park gate about a step-free approach to the play area.','توقع درجًا في القرية. جرّب الجولة ٤ واسأل عند البوابة عن طريق خالٍ من الدرج إلى الألعاب.') },
+  { q: t('What if the pass closes?','ماذا أفعل إذا أغلقت العقبة؟'), a: t('Drop both village walks. Stay in Al Bahah and use a forest route only if local roads, visibility and park access permit.','أجّل جولتي القرية وابقَ في الباحة. اختر جولة في الغابة فقط إذا سمحت الطرق المحلية والرؤية وفتح المتنزه بذلك.') }
+];
+const sources = [
+  ['https://ta.sdaia.gov.sa/services-catalog/service/10001889/rga-services',t('Roads General Authority · 938 for reports outside cities and maintenance enquiries','الهيئة العامة للطرق · ٩٣٨ للبلاغات خارج المدن واستفسارات الصيانة')],
+  ['https://www.spa.gov.sa/N2060177',t('Saudi Press Agency · King Fahd pass','واس · عقبة الملك فهد')],
+  [t('https://www.spa.gov.sa/en/N2344013','https://www.spa.gov.sa/ar/w2343855'),t('Raghadan park facilities','مرافق رغدان')],
+  [t('https://spa.gov.sa/en/N2631071','https://spa.gov.sa/N2142566'),t('Al Ghaym Walkway','ممشى الغيم')],
+  ['https://www.spa.gov.sa/2092510',t('Dhee Ain farms and houses','مزارع ذي عين وبيوتها')],
+  [t('https://saudipedia.com/en/thee-ain-village','https://saudipedia.com/مسجد-ذي-عين'),t('Village setting','مسجد القرية')],
+  ['https://my.gov.sa/en/emergency-contact',t('Emergency contacts','أرقام الطوارئ')]
+];
+const village = 'dhee-ayn-village';
+const park = 'bahjat-raghadan';
+const walk = 'al-ghaym-walkway';
+const routes = [
+  {
+    color: '#91401f',
+    name: t('Heritage · Dhee Ain','التراث · ذي عين'),
+    plan: t('4–5 h from Al Bahah and back. For architecture lovers, take the lower lane uphill in the morning. Ask the visitor staff about admission and open lanes before setting out.','٤–٥ ساعات ذهابًا وإيابًا من الباحة. لهواة العمارة، ابدأ صعود الحارة السفلى صباحًا. اسأل مسؤولي القرية عن التذاكر والممرات المفتوحة قبل الانطلاق.'),
+    stops: [
+      [village,t('Historic mosque','المسجد التاريخي'),t('Allow 5–10 min on foot from village reception. Spend 10 min outside looking at how the main lane links fields and homes.','خصص ٥–١٠ دقائق سيرًا من استقبال القرية ثم ١٠ دقائق أمام المسجد لملاحظة كيف يربط الممر بين المزارع والبيوت.')],
+      [village,t('Stone houses','البيوت الحجرية'),t('Climb 5–15 min. Take 25 min to find the triangles of white quartz on the façades. Stay outside closed homes.','اصعد ٥–١٥ دقيقة وخصص ٢٥ دقيقة للبحث عن مثلثات المرو البيضاء على الواجهات. احترم الأبواب المغلقة.')],
+      [village,t('Village fortifications','حصون القرية'),t('Allow another 10–15 min uphill and 15 min to study the sight lines from the public lane. Turn back below the steps if the stone is wet.','احسب ١٠–١٥ دقيقة أخرى صعودًا ثم ١٥ دقيقة لتأمل مجال الرؤية من الممر العام. ارجع قبل الدرج إذا ابتل الحجر.')]
+    ]
+  },
+  {
+    color: '#236243',
+    name: t('Ecology · Raghadan','الطبيعة · رغدان'),
+    plan: t('75–100 min on foot from the forest entrance and back. Choose a cool daylight opening for a slow nature walk. Check the path at the gate before committing to the full length.','٧٥–١٠٠ دقيقة سيرًا من مدخل الغابة والعودة إليه. اختر وقتًا معتدلًا في النهار بعد الفتح لمراقبة الطبيعة. تأكد عند البوابة من إتاحة الممشى كاملًا.'),
+    stops: [
+      ['parking',t('Forest entrance','مدخل الغابة'),t('Walk 5–10 min from your parking space. Spend 10 min comparing the open slope with the tree canopy.','امشِ ٥–١٠ دقائق من موقفك. قارن خلال ١٠ دقائق بين السفح المكشوف وظلال الأشجار.')],
+      [walk,t('Al Ghaym Walkway','ممشى الغيم'),t('Allow 5 min to find the start. Take 15–20 min along the 650 m path toward the middle of the forest, pausing at a bench to listen.','خصص ٥ دقائق لتحديد البداية ثم ١٥–٢٠ دقيقة لقطع الممشى بطول ٦٥٠ مترًا نحو وسط الغابة. توقف عند أحد المقاعد للإنصات.')],
+      ['juniper-nature',t('Junipers in the forest interior','عرعر وسط الغابة'),t('Use the nearest wooded stretch within 5–10 min on the path. Spend 15 min tracing the shape of old branches without picking shoots.','اختر أقرب جزء مشجر خلال ٥–١٠ دقائق على الممر. تأمل تفرع الأغصان القديمة لمدة ١٥ دقيقة من دون قطفها.')]
+    ]
+  },
+  {
+    color: '#175a83',
+    name: t('Water views · Bahjat Raghadan','المشاهد المائية · بهجة رغدان'),
+    plan: t('60–90 min on foot from the garden and back for photographers. Al Bahah is inland. Check the artificial waterfall locally before planning around reflections in late afternoon.','٦٠–٩٠ دقيقة سيرًا من الحديقة والعودة إليها لمحبي التصوير. الباحة مدينة داخلية، لذا تأكد من تشغيل الشلال الصناعي قبل التخطيط لتصوير الانعكاسات عصرًا.'),
+    stops: [
+      ['lavender-walkway',t('Lavender Garden','حديقة اللافندر'),t('Allow 5–10 min from the park gate. Spend 15 min framing the planted beds even outside bloom.','احسب ٥–١٠ دقائق من بوابة المتنزه ثم ١٥ دقيقة لتصوير تنسيق الأحواض حتى خارج موسم الإزهار.')],
+      [park,t('Central plaza','الساحة المركزية'),t('Follow the garden link for 5–10 min. Spend 10 min looking for side light on the stone paving.','اسلك الوصلة من الحديقة ٥–١٠ دقائق وخصص ١٠ دقائق لمراقبة الضوء الجانبي على الرصف الحجري.')],
+      [park,t('Artificial waterfall','الشلال الصناعي'),t('Allow 5–15 min on marked paths and 15 min on dry paving. If switched off, use the stone walkway for a portrait instead.','خصص ٥–١٥ دقيقة للممرات المحددة و١٥ دقيقة على الرصف الجاف. إذا توقف الشلال فاختر الممشى الحجري لصورة شخصية.')]
+    ]
+  },
+  {
+    color: '#724287',
+    name: t('Families · Bahjat Raghadan','العائلات · بهجة رغدان'),
+    plan: t('90–120 min from the park entrance and back. With younger children, choose the first quiet daylight slot. Check play equipment and any separate charges before promising a ride.','٩٠–١٢٠ دقيقة من مدخل المتنزه والعودة إليه. مع الصغار اختر أول فترة نهارية هادئة. تحقق من الألعاب المتاحة ورسومها قبل وعد الطفل بلعبة.'),
+    stops: [
+      [park,t('Open-air theatre','المسرح المفتوح'),t('Allow 5–15 min on foot from the entrance. Pick a meeting point outside in 10 min, even on days without a performance.','احسب ٥–١٥ دقيقة مشيًا من المدخل. خلال ١٠ دقائق حدد نقطة لقاء خارج المسرح حتى في يوم بلا عروض.')],
+      ['with-kids',t('Children’s play area','منطقة ألعاب الأطفال'),t('Walk 5–10 min to the nearest open play space. Allow 25–35 min with an adult in sight.','امشِ ٥–١٠ دقائق إلى أقرب ساحة ألعاب مفتوحة. خصص ٢٥–٣٥ دقيقة مع بقاء الأطفال على مرأى من شخص بالغ.')],
+      ['picnic',t('Shaded seating','الجلسات المظللة'),t('Look within a 5–10 min walk. Keep 20–30 min for water and snacks. Head back early if the seats are full.','ابحث ضمن مسافة ٥–١٠ دقائق مشيًا. اترك ٢٠–٣٠ دقيقة للماء ووجبة خفيفة. عد مبكرًا إن امتلأت الجلسات.')]
+    ]
+  },
+  {
+    color: '#806009',
+    name: t('Countryside · Dhee Ain','الريف · ذي عين'),
+    plan: t('4–5 h round trip from Al Bahah for keen gardeners. Stay low in the village before midday. Ask which public paths lead toward the spring and whether a guide is required.','٤–٥ ساعات من الباحة والعودة إليها لهواة الزراعة. ابقَ في أسفل القرية قبل الظهر. اسأل عن المسارات العامة المؤدية نحو العين وهل يلزم مرشد.'),
+    stops: [
+      [village,t('Banana groves','مزارع الموز'),t('Allow 10–15 min from the village entrance to a public view of the fields. Look for the broad leaves for 15 min without entering farms.','خصص ١٠–١٥ دقيقة من مدخل القرية إلى موضع عام يطل على الحقول. تأمل الأوراق العريضة لمدة ١٥ دقيقة دون دخول المزارع.')],
+      [village,t('Irrigation channels','قنوات الري'),t('Walk 5–10 min along the public lane. Take 15 min to see how water reaches the plots. Never walk on channel walls.','سر ٥–١٠ دقائق في الممر العام. راقب وصول الماء إلى الحقول خلال ١٥ دقيقة وتجنب المشي على حواف القنوات.')],
+      [village,t('Village spring','عين القرية'),t('Allow 10–20 min along the permitted approach and 15 min to rest. If the approach is closed, finish at the fields and retrace your steps.','احسب ١٠–٢٠ دقيقة عبر الطريق المسموح و١٥ دقيقة للراحة. إذا أغلق الممر فاختم الجولة عند الحقول وعد من حيث أتيت.')]
+    ]
+  }
+];
+const site = Astro.site?.origin ?? 'https://raghadanforest.com';
+const data = [webPageLd(lang, site, title, description, site + Astro.url.pathname), faqLd(faqs)];
+---
+<BaseLayout lang={lang} title={title} description={description} structuredData={data}>
+  <LegalHeader isEn={isEn} />
+  <main id="main-content" class="container-site section-space">
+    <p class="eyebrow">{t('Self-guided walks','جولات ذاتية')}</p>
+    <h1 class="section-title">{title}</h1>
+    <p class="section-lead">{t('Pick one starting point. Stay on the high ridge for trees, water features or play. Descend to Dhee Ain for stone architecture or farming only after checking the road in both directions.','اختر نقطة بداية واحدة. ابقَ على مرتفعات رغدان للأشجار والمياه والألعاب، وانزل إلى ذي عين للعمارة الحجرية أو الزراعة بعد التأكد من الطريق في الاتجاهين فقط.')}</p>
+    <div class="overview">
+      <figure>
+        <svg viewBox="0 0 320 400" role="img" aria-labelledby="map-name">
+          <title id="map-name">{t('Raghadan above Dhee Ain, each dashed line shows three stops in reading order','رغدان أعلى من ذي عين، وكل خط متقطع يبين ثلاث محطات بترتيب القراءة')}</title>
+          <rect width="320" height="400" rx="18" fill="#f8f5e9"/>
+          <path d="M0 67L35 20L74 54L134 11L183 47L244 22L320 60V210Q156 255 0 203Z" fill="#dce9dc"/>
+          <path d="M0 285Q108 199 212 264T320 255V380Q169 355 0 392Z" fill="#f0dfc5"/>
+          <g fill="#356749">{[16,40,276,299].map(x => <path transform={'translate('+x+' 18)'} d="M0 0L-11 23H-4L-14 34H14L4 23H11Z"/>)}</g>
+          <path fill="#aa7751" d="M15 265v-19h15v-12h14v31zm250 0v-20h13v-13h18v33z"/>
+          <g fill="#183126" text-anchor="middle" font-size="16" font-weight="700">
+            <text x="160" y="42">{t('Raghadan ridge','مرتفعات رغدان')}</text>
+            <text x="160" y="253">{t('Dhee Ain valley','وادي ذي عين')}</text>
+          </g>
+          {[1,2,3,0,4].map((i,row) => (
+            <g transform={'translate(0 '+(80+row*51+(row>2?60:0))+')'} fill={routes[i].color}>
+              <path d="M51 0Q96 -14 160 0T269 0" stroke={routes[i].color} stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+              {[1,2,3].map(n => (
+                <g transform={'translate('+(160+(isEn?1:-1)*(n-2)*109)+' 0)'}>
+                  <circle r="18"/>
+                  <text direction="ltr" y="5" text-anchor="middle" font-size="14" fill="white">{i+1}.{n}</text>
+                </g>
+              ))}
+            </g>
+          ))}
+        </svg>
+        <figcaption>{t('Elevation sketch only. Match each number to a stop below.','رسم للارتفاعات للتوضيح فقط. طابق أرقام المحطات مع القائمة أدناه.')}</figcaption>
+      </figure>
+      <nav aria-label={t('Choose a route','اختر المسار')}>
+        {routes.map((r,i) => <a href={'#walk-'+(i+1)} style={{color:r.color}}>{i+1} · {r.name}</a>)}
+      </nav>
+    </div>
+    <p>{t('These are planning allowances for daylight visits, including a return walk and short breaks. Follow signs on site. Check opening, fees and booking at each entrance. You can use this guide free of charge.','الأوقات تقديرية لجولة نهارية تشمل مشي العودة واستراحات قصيرة. اتبع اللوحات وتحقق عند كل مدخل من الفتح والرسوم والحجز. استخدام هذا الدليل مجاني.')}</p>
+    <p>{t('For routes 1 and 5 reserve 45–75 min by car each way for the pass, parking and delays, then check the actual journey before departure. If access is uncertain, postpone. Never bypass a barrier.','للجولتين ١ و٥ خصص ٤٥–٧٥ دقيقة بالسيارة لكل اتجاه للعقبة والمواقف والتأخير ثم تحقق من زمن الرحلة قبل الانطلاق. أجّل الزيارة عند الشك في إمكانية الوصول ولا تتجاوز الحواجز.')}</p>
+    {routes.map((r,i) => (
+      <section class="paper-card" id={'walk-'+(i+1)} style={{borderInlineStart:'5px solid '+r.color}}>
+        <h2>{i+1} · {r.name}</h2>
+        <p>{r.plan}</p>
+        <ol>
+          {r.stops.map(([slug,name,note],j) => (
+            <li><bdi dir="ltr">{i+1}.{j+1}</bdi> <a href={topicPath(slug,lang)}>{name}</a><p>{note}</p></li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <section class="paper-card">
+      <h2>{t('Before leaving town','قبل مغادرة المدينة')}</h2>
+      <p>{t('In summer try the first daytime opening to avoid evening crowds. Winter can suit the lower village. In fog skip the pass and exposed viewpoints. Arrange your ride before setting off.','صيفًا جرّب أول فترة نهارية لتفادي ازدحام المساء. قد يناسب الشتاء القرية المنخفضة. عند الضباب تجنب العقبة والمطلات المكشوفة. رتّب العودة قبل الانطلاق.')}</p>
+      <p>{t('Save offline maps, passport, visa if needed, insurance and trip details securely. Bring a charged phone, a Type G adapter, a card and some riyals for small purchases.','احفظ الخرائط ونسخ الجواز والتأشيرة عند الحاجة والتأمين وخطة الرحلة بأمان دون اتصال. أحضر هاتفًا مشحونًا ومحولًا من النوع G وبطاقة وبعض الريالات للمشتريات الصغيرة.')}</p>
+      <p>{t('Dress modestly, respect prayer times and ask before photographing people. Check the bill before tipping. Police 999, ambulance 997.','ارتدِ ملابس محتشمة واحترم أوقات الصلاة واستأذن قبل تصوير الأشخاص. راجع الفاتورة قبل ترك إكرامية. الشرطة ٩٩٩ والإسعاف ٩٩٧.')}</p>
+      <a href={topicPath('taxi-return',lang)}>{t('Planning a return taxi','ترتيب سيارة العودة')}</a>
+    </section>
+    <section class="paper-card">
+      <h2>{t('Frequently asked questions','أسئلة شائعة')}</h2>
+      {faqs.map(f => <details class="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </section>
+    <section class="paper-card">
+      <h2>{t('Road services and local sources','خدمات الطرق والمصادر المحلية')}</h2>
+      {sources.map(([url,label]) => <p><a href={url}>{label}</a></p>)}
+    </section>
+  </main>
+  <Footer isEn={isEn} />
+</BaseLayout>
+
+<style>
+  main { max-width: 58rem; overflow-wrap: anywhere; }
+  .overview { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); align-items: center; gap: 1rem; margin-block: 2rem; }
+  figure { margin: 0; text-align: center; }
+  svg { width: 100%; max-width: 22rem; }
+  nav a { display: block; padding-block: .85rem; }
+  a { text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+  .paper-card { margin-block: 1.5rem; padding: clamp(1rem,3vw,2rem); scroll-margin-top: 6rem; }
+  h2 { font-size: 1.4rem; font-weight: 800; color: var(--forest-800); }
+  p { margin-block: .65rem; line-height: 1.85; }
+  ol { list-style: none; padding: 0; }
+  li { margin-block-start: 1.2rem; }
+</style>
